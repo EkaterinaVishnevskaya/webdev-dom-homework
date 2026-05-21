@@ -1,14 +1,17 @@
 import { comments } from "./comments.js";
+import { token, name } from "./api.js";
 import {
   initLikeListener,
   initCommentElementListener,
+  initAddCommentListener,
 } from "./initListeners.js";
+import { renderLogin } from "./renderLogin.js";
 
 export const renderComments = () => {
   console.log("It works!");
-  const list = document.querySelector(".comments");
+  const container = document.querySelector(".container");
   console.log(comments);
-  list.innerHTML = comments
+  const commentsHtml = comments
     .map((comment, index) => {
       return `<li class="comment" data-index="${index}"">
         <div class="comment-header">
@@ -30,6 +33,42 @@ export const renderComments = () => {
     })
     .join("");
 
-  initLikeListener();
-  initCommentElementListener();
+  const addCommentsHTML = `
+      <div class="add-form">
+        <input
+          type="text"
+          class="add-form-name"
+          placeholder="Введите ваше имя"
+          readonly
+          value = "${name}"
+        />
+        <textarea
+          type="textarea"
+          class="add-form-text"
+          placeholder="Введите ваш коментарий"
+          rows="4"
+        ></textarea>
+        <div class="add-form-row">
+          <button class="add-form-button">Написать</button>
+        </div>
+      </div>
+      <div class="form-loading" style="display: none; margin-top: 20px">
+        Комментарий добавляется...
+      </div> 
+    `;
+  const linkToLoginText = `<p>чтобы отправить комментарий, <span class = "link-login">войдите</span> </p>`;
+  container.innerHTML = `
+      <ul class="comments">${commentsHtml}</ul>
+      ${token ? addCommentsHTML : linkToLoginText}
+    `;
+
+  if (token) {
+    initLikeListener();
+    initCommentElementListener();
+    initAddCommentListener();
+  } else {
+    document.querySelector(".link-login").addEventListener("click", () => {
+      renderLogin();
+    });
+  }
 };

@@ -3,10 +3,9 @@ import { sanitizeHTML } from "./sanitizeHTML.js";
 import { comments, updateComments } from "./comments.js";
 import { postComment } from "./api.js";
 
-const nameField = document.querySelector(".add-form-name");
-const commField = document.querySelector(".add-form-text");
-
 export const initAddCommentListener = () => {
+  const nameField = document.querySelector(".add-form-name");
+  const commField = document.querySelector(".add-form-text");
   const button = document.querySelector(".add-form-button");
   button.addEventListener("click", () => {
     const name = sanitizeHTML(nameField.value);
@@ -53,7 +52,9 @@ export const initAddCommentListener = () => {
       });
   });
 };
+
 export const initCommentElementListener = () => {
+  const commField = document.querySelector(".add-form-text");
   const commentsElements = document.querySelectorAll(".comment");
   for (const commentElement of commentsElements) {
     commentElement.addEventListener("click", () => {
